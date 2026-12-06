@@ -11,7 +11,7 @@
     --navy:#0a2540; --midblue:#3b6fa8; --sky:#7ba7d9; --accent:#1b3a5e;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     color:var(--ink); background:var(--paper); line-height:1.55;
@@ -19,7 +19,7 @@
   }
   a{color:var(--midblue); text-decoration:none}
   a:hover{color:var(--navy); text-decoration:underline}
-  .wrap{max-width:920px; margin:0 auto; padding:0 24px}
+  .wrap{width:100%; max-width:920px; margin:0 auto; padding:0 24px}
 
   header.hero{
     background:linear-gradient(180deg,var(--navy) 0%, var(--accent) 100%);
@@ -67,6 +67,7 @@
   .card .body h3{
     margin:2px 0 4px; font-size:20px; color:var(--ink);
   }
+  .card .body{min-width:0}
   .card .body p{margin:0 0 12px; color:var(--slate)}
   .card .cta{
     display:inline-block; padding:9px 16px; border-radius:8px;
@@ -165,7 +166,9 @@
   .layer-detail-grid span{color:var(--slate); font-size:14px}
 
   .quick-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:20px; align-items:start}
+  .quick-grid > *{min-width:0}
   .panel{
+    min-width:0;
     border:1px solid var(--line); border-radius:12px; padding:22px;
     background:var(--paper); box-shadow:0 1px 2px var(--shadow);
   }
@@ -177,6 +180,7 @@
     border:1px solid #20344d;
   }
   code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+  li a,.version-body a{overflow-wrap:anywhere}
   .note{
     border-left:4px solid var(--midblue); background:var(--soft);
     color:var(--slate); padding:13px 15px; border-radius:0 8px 8px 0;
@@ -210,6 +214,19 @@
     background:transparent; color:var(--navy); border:1px solid var(--navy); margin-left:8px;
   }
 
+  .previous-versions{padding-bottom:8px}
+  .version-list{display:grid; gap:12px}
+  .version-list details{
+    border:1px solid var(--line); border-radius:10px; background:var(--paper);
+  }
+  .version-list summary{
+    cursor:pointer; padding:16px 18px; color:var(--navy); font-weight:700;
+  }
+  .version-list summary:focus-visible{outline:3px solid var(--sky); outline-offset:2px}
+  .version-list .version-body{padding:0 18px 18px; color:var(--slate)}
+  .version-list .version-body p{margin:0 0 10px}
+  .version-list .version-links{display:flex; flex-wrap:wrap; gap:12px}
+
   footer{
     color:var(--muted); font-size:13px; padding:32px 0 48px;
     border-top:1px solid var(--line); margin-top:32px; text-align:center;
@@ -239,7 +256,7 @@
     <h1>CAPRA</h1>
     <p class="lede">A Context-Aware Privacy Risk Assessment framework, implemented as an executable prototype, that connects agent telemetry, contextual reasoning, bounded risk inferences, proposed refinement, and human review.</p>
     <div class="hero-actions">
-      <a class="button" href="#gamma">Review Gamma</a>
+      <a class="button" href="#showcase">Explore CAPRA</a>
       <a class="button secondary" href="https://github.com/gracebilliris/capra-prototype">View the repository</a>
     </div>
   </div>
@@ -247,31 +264,7 @@
 
 <main class="wrap">
 
-  <section id="gamma">
-    <h2>Gamma · completed research iteration</h2>
-    <div class="quick-grid">
-      <div class="panel">
-        <h3>Survey-informed refinement</h3>
-        <p>Gamma is the completed, bounded research iteration of CAPRA. In the expert survey, 41 valid respondents assessed the framework: all 15 criterion items met the predefined consensus rule, with agreement from 82.9% to 97.6%. Feedback drove refinements to terminology, interfaces, context governance, human oversight, change governance, telemetry controls, and evidence visibility.</p>
-        <div class="note">The survey provides design feedback and consensus evidence. It is not described as framework validation or operational-effectiveness evidence.</div>
-      </div>
-      <div class="panel">
-        <h3>What Gamma implements</h3>
-        <p>Six conceptual layers remain: DFL, CPL, CL, RIL, FRL, and HIL. Five executable stages—Federate, Contextualise, Assess, Refine, and Review—operate over the shared Context Layer. External Systems remain outside CAPRA.</p>
-        <p>Governed Context Records retain provenance, purpose, candidate obligations, uncertainty, ownership, and validation state. Candidate obligations guide human review; they are not compliance findings.</p>
-        <a class="cta" href="https://github.com/gracebilliris/capra-prototype/blob/main/gamma/README.md">Review Gamma source and evidence →</a>
-      </div>
-    </div>
-    <div class="flow">
-      <div class="flow-row"><strong>Human review</strong><span>Early context review supports Confirm, Correct, Reject, or Defer; post-assessment review records a durable decision linked to upstream evidence.</span></div>
-      <div class="flow-row"><strong>Change control</strong><span>Versioned schemas, mappings, criteria, models, prompts, and policies are selected through governed artefact records, with role separation, status history, application, and rollback.</span></div>
-      <div class="flow-row"><strong>Telemetry</strong><span>Allowlisting, redaction, role-gated detail, synthetic public views, configurable retention, legal hold, and deletion receipts demonstrate minimisation, access, and retention mechanics.</span></div>
-      <div class="flow-row"><strong>Evidence</strong><span>A deterministic synthetic admissions walkthrough retains source-to-review lineage and checksum-verifiable outputs. Twenty-five controlled positive and negative tests exercise the bounded profile.</span></div>
-    </div>
-    <div class="note"><strong>Claim boundary:</strong> Gamma does not establish semantic correctness, legal compliance or applicability, privacy effectiveness, operational reliability, or production readiness. Publication of the research artefact and this explanatory page does not make Gamma a deployed service or a production-ready software release.</div>
-  </section>
-
-  <section>
+  <section id="showcase">
     <h2>Five-part showcase</h2>
 
     <!-- 1. Research outline -->
@@ -327,10 +320,10 @@
       <div class="num">5</div>
       <div class="body">
         <h3>Prototype repository</h3>
-        <p>The repository includes the bounded Gamma implementation and its deterministic admissions evidence, plus historical Alpha/Beta workflows, synthetic domain fixtures, local infrastructure, dashboards, and retained test evidence. The Docker reviewer route remains Beta-era historical implementation evidence.</p>
+        <p>The repository includes the current self-contained Gamma implementation, its deterministic admissions evidence, layer contracts, governed artefacts, controlled tests, and retained earlier-version evidence.</p>
         <div style="margin-top:14px">
           <a class="cta" href="https://github.com/gracebilliris/capra-prototype">Open on GitHub →</a>
-          <a class="cta secondary" href="https://github.com/gracebilliris/capra-prototype/blob/main/reviewer/QUICKSTART.md">Read the quick start</a>
+          <a class="cta secondary" href="https://github.com/gracebilliris/capra-prototype/blob/main/gamma/README.md">Read the Gamma guide</a>
         </div>
       </div>
     </article>
@@ -338,7 +331,7 @@
 
   <section>
     <h2>Example instantiation · university admissions</h2>
-    <p style="color:var(--slate)">Gamma's authoritative walkthrough uses a deterministic synthetic admissions event and retains a complete identifier-linked evidence chain through early context review, assessment, refinement, post-assessment review, application, and rollback. The historical Beta reviewer route separately uses twelve synthetic applicant records. The admissions fixtures are distinct from the retained <code>environmental_air_quality.csv</code> fixture used for an ad hoc Beta stress test.</p>
+    <p style="color:var(--slate)">The current Gamma walkthrough uses a deterministic synthetic admissions event and retains a complete identifier-linked evidence chain through early context review, assessment, refinement, post-assessment review, application, and rollback.</p>
     <figure class="reference-architecture">
       <img
         src="assets/capra-reference-architecture.png"
@@ -351,18 +344,18 @@
       </figcaption>
     </figure>
     <div class="flow">
-      <div class="flow-row"><strong>Federate</strong><span>Normalise generated events into <code>telemetry_raw</code> records with canonical event identifiers.</span></div>
-      <div class="flow-row"><strong>Contextualise</strong><span>Add actor, purpose, data, and transmission context, with immediate provenance links.</span></div>
-      <div class="flow-row"><strong>Assess</strong><span>Construct scenarios and store bounded risk inferences for reviewer inspection.</span></div>
-      <div class="flow-row"><strong>Refine</strong><span>Prepare proposed changes with an action, target, rationale, and expected effect.</span></div>
-      <div class="flow-row"><strong>Review</strong><span>Present an Approve or Reject form that resumes the waiting n8n execution.</span></div>
+      <div class="flow-row"><strong>Federate</strong><span>Validate the source boundary, minimise admitted telemetry, and retain a canonical event identifier.</span></div>
+      <div class="flow-row"><strong>Contextualise</strong><span>Create a governed Context Record with provenance, purpose, uncertainty, ownership, and validation state.</span></div>
+      <div class="flow-row"><strong>Assess</strong><span>Produce bounded, review-required observations from confirmed context and exact artefact versions.</span></div>
+      <div class="flow-row"><strong>Refine</strong><span>Prepare a versioned proposal while keeping proposal, approval, application, and rollback distinct.</span></div>
+      <div class="flow-row"><strong>Review</strong><span>Retain early context review and post-assessment decisions with rationale and upstream evidence links.</span></div>
     </div>
-    <div class="note">Gamma provides the deterministic complete admissions evidence chain described above. Separately, a historical Beta local-fallback window produced records through refinement but did not submit the review form. That Beta run remains stage-level historical evidence and is not a Gamma result.</div>
+    <div class="note">The walkthrough is deterministic and checksum-verifiable. It demonstrates the bounded Gamma mechanics for controlled synthetic records; it is not a production deployment or an automated compliance decision.</div>
   </section>
 
   <section>
     <h2>The framework at a glance</h2>
-    <p style="color:var(--slate)">Select a layer to inspect its Gamma responsibility and the retained Beta implementation evidence. The layers are conceptual responsibilities; the five executable stages run over the shared Context Layer.</p>
+    <p style="color:var(--slate)">Select a layer to inspect its current Gamma responsibility and retained evidence. The layers are conceptual responsibilities; five executable stages run over the shared Context Layer.</p>
     <div class="architecture-explorer">
       <div class="layer-tabs" role="tablist" aria-label="CAPRA architecture layers">
         <button class="layer-tab" id="tab-dfl" role="tab" aria-selected="true" aria-controls="panel-dfl" tabindex="0"><span class="code">DFL</span><span class="name">Data Federation</span></button>
@@ -376,32 +369,32 @@
         <article class="layer-panel" id="panel-dfl" role="tabpanel" aria-labelledby="tab-dfl">
           <h3>Data Federation Layer</h3>
           <p>Treats External Systems as outside CAPRA, validates their boundary records, and minimises admitted telemetry through allowlisting, redaction, and quarantine.</p>
-          <div class="layer-detail-grid"><div><strong>Receives</strong><span>Untrusted generated events and source-system telemetry.</span></div><div><strong>Contributes</strong><span>Minimised canonical records with stable event identifiers.</span></div><div><strong>Historical Beta evidence</strong><span><code>telemetry_raw</code> records in MongoDB.</span></div></div>
+          <div class="layer-detail-grid"><div><strong>Receives</strong><span>Untrusted generated events and source-system telemetry.</span></div><div><strong>Contributes</strong><span>Minimised canonical records with stable event identifiers.</span></div><div><strong>Gamma evidence</strong><span>Source event, quarantine, and redaction records in the admissions evidence package.</span></div></div>
         </article>
         <article class="layer-panel" id="panel-cpl" role="tabpanel" aria-labelledby="tab-cpl" hidden>
           <h3>Context Processing Layer</h3>
           <p>Enriches federated events with governed context so later reasoning can account for actors, purpose, candidate obligations, provenance, uncertainty, effective time, and domain conditions.</p>
-          <div class="layer-detail-grid"><div><strong>Receives</strong><span>Canonical telemetry and approved mappings.</span></div><div><strong>Contributes</strong><span>Versioned contextual assertions linked to their source event.</span></div><div><strong>Historical Beta evidence</strong><span>Enriched telemetry and <code>prov:wasDerivedFrom</code> links.</span></div></div>
+          <div class="layer-detail-grid"><div><strong>Receives</strong><span>Canonical telemetry and approved mappings.</span></div><div><strong>Contributes</strong><span>Versioned contextual assertions linked to their source event.</span></div><div><strong>Gamma evidence</strong><span>Context-stage records with origin-event lineage and controlled validation state.</span></div></div>
         </article>
         <article class="layer-panel" id="panel-cl" role="tabpanel" aria-labelledby="tab-cl" hidden>
           <h3>Context Layer</h3>
           <p>Acts as CAPRA's shared governed substrate, retaining versioned context, provenance, uncertainty, assessment, review, and refinement state across executable stages.</p>
-          <div class="layer-detail-grid"><div><strong>Receives</strong><span>Context, assessment, review, and refinement assertions.</span></div><div><strong>Contributes</strong><span>Traceable state for cross-layer reasoning and change governance.</span></div><div><strong>Historical Beta evidence</strong><span>Ontology records queried through Apache Jena Fuseki.</span></div></div>
+          <div class="layer-detail-grid"><div><strong>Receives</strong><span>Context, assessment, review, and refinement assertions.</span></div><div><strong>Contributes</strong><span>Traceable state for cross-layer reasoning and change governance.</span></div><div><strong>Gamma evidence</strong><span>Versioned contracts, schemas, governed artefact registry, and lineage trace.</span></div></div>
         </article>
         <article class="layer-panel" id="panel-ril" role="tabpanel" aria-labelledby="tab-ril" hidden>
           <h3>Risk Intelligence Layer</h3>
           <p>Produces bounded criteria observations from human-confirmed context and exact artefact versions. Candidate obligations remain review inputs, not compliance findings.</p>
-          <div class="layer-detail-grid"><div><strong>Receives</strong><span>Confirmed context, approved mappings, criteria, and risk concepts.</span></div><div><strong>Contributes</strong><span>Review-required observations with rationale, uncertainty, and evidence.</span></div><div><strong>Historical Beta evidence</strong><span>Scenario, simulation, scoring, and <code>risk_inference_results</code> records.</span></div></div>
+          <div class="layer-detail-grid"><div><strong>Receives</strong><span>Confirmed context, approved mappings, criteria, and risk concepts.</span></div><div><strong>Contributes</strong><span>Review-required observations with rationale, uncertainty, and evidence.</span></div><div><strong>Gamma evidence</strong><span>Assessment output and release manifest with exact identifiers, versions, and checksums.</span></div></div>
         </article>
         <article class="layer-panel" id="panel-frl" role="tabpanel" aria-labelledby="tab-frl" hidden>
           <h3>Feedback &amp; Refinement Layer</h3>
           <p>Transforms assessment outcomes into versioned proposals and keeps proposal, approval, application, and rollback distinct rather than changing the system autonomously.</p>
-          <div class="layer-detail-grid"><div><strong>Receives</strong><span>Assessment outputs and durable reviewer decisions.</span></div><div><strong>Contributes</strong><span>Governed changes with status history, role separation, and rollback.</span></div><div><strong>Historical Beta evidence</strong><span><code>evaluation_results</code> and <code>feedback_results</code> records.</span></div></div>
+          <div class="layer-detail-grid"><div><strong>Receives</strong><span>Assessment outputs and durable reviewer decisions.</span></div><div><strong>Contributes</strong><span>Governed changes with status history, role separation, and rollback.</span></div><div><strong>Gamma evidence</strong><span>Change history recording proposal, approval, application, and rollback.</span></div></div>
         </article>
         <article class="layer-panel" id="panel-hil" role="tabpanel" aria-labelledby="tab-hil" hidden>
           <h3>Human Interaction Layer</h3>
           <p>Provides early context review and post-assessment review. Context can be confirmed, corrected, rejected, or deferred; later decisions remain linked to upstream evidence.</p>
-          <div class="layer-detail-grid"><div><strong>Receives</strong><span>Context requiring review and proposals with supporting assessments.</span></div><div><strong>Contributes</strong><span>Durable human decisions, rationales, and linked input/output versions.</span></div><div><strong>Historical Beta evidence</strong><span>An Approve or Reject n8n form that resumes the waiting execution.</span></div></div>
+          <div class="layer-detail-grid"><div><strong>Receives</strong><span>Context requiring review and proposals with supporting assessments.</span></div><div><strong>Contributes</strong><span>Durable human decisions, rationales, and linked input/output versions.</span></div><div><strong>Gamma evidence</strong><span>Post-assessment review record linked to the retained assessment and context chain.</span></div></div>
         </article>
       </div>
     </div>
@@ -419,45 +412,33 @@
     </figure>
   </section>
 
-  <section>
-    <h2>Domains evaluated</h2>
-    <p style="color:var(--slate)">Historical campaigns exercised higher-education, healthcare, and retail inputs through the same CAPRA architecture. Domain-classified records were confirmed through risk assessment, with shared refinement output in aligned observation windows. The beta route provides new deterministic synthetic fixtures for these domains.</p>
-    <div class="stack">
-      <div class="layer"><div class="k">Healthcare</div><div class="d">Clinicians, records, treatment vs. curiosity — special-category health data.</div></div>
-      <div class="layer"><div class="k">Retail</div><div class="d">Customer profiles, loyalty accounts, third-party sharing risk.</div></div>
-      <div class="layer"><div class="k">Student admission</div><div class="d">Applications, transcripts, personal statements, reviewer workflows.</div></div>
-    </div>
-  </section>
-
-  <section id="try-capra">
-    <h2>Run the historical Beta reviewer route</h2>
+  <section id="gamma">
+    <h2>Run the current Gamma implementation</h2>
     <div class="quick-grid">
       <div class="panel">
-        <h3>Start the no-build reviewer route</h3>
-        <p>Docker provisions n8n, MongoDB, Fuseki, Loki, and Grafana. Supply one generic OpenAI-compatible endpoint, or select the local <code>llama3.2</code> fallback.</p>
+        <h3>Self-contained and deterministic</h3>
+        <p>Gamma uses Python's standard library only. It does not require Docker, n8n, MongoDB, Fuseki, Grafana, an LLM, credentials, or network access.</p>
         <pre><code>git clone https://github.com/gracebilliris/capra-prototype.git
 cd capra-prototype
-cp reviewer/env.template reviewer/.env
 
-# Add your endpoint values to reviewer/.env, then:
-./reviewer/scripts/bootstrap.sh
-./reviewer/scripts/verify_route.sh
-./reviewer/scripts/run_demo.sh --domain admissions --minutes 30</code></pre>
-        <p>For the credential-free fallback, set <code>CAPRA_LLM_PROVIDER=ollama</code> and follow the host or container instructions in the quick start.</p>
-        <a class="cta" href="https://github.com/gracebilliris/capra-prototype/blob/main/reviewer/QUICKSTART.md">Open complete instructions →</a>
+/usr/bin/python3 gamma/run_gamma.py
+gamma/run_tests.sh</code></pre>
+        <p>The walkthrough rewrites the admissions evidence package deterministically and refreshes its validation report and SHA-256 checksums.</p>
+        <a class="cta" href="https://github.com/gracebilliris/capra-prototype/blob/main/gamma/README.md">Open the Gamma guide →</a>
       </div>
 
       <div class="panel">
-        <h3>What opens locally</h3>
+        <h3>What Gamma retains</h3>
         <div class="flow">
-          <div class="flow-row"><strong>n8n</strong><span><code>localhost:5679</code> · workflow and executions</span></div>
-          <div class="flow-row"><strong>Grafana</strong><span><code>localhost:3002</code> · privacy-risk dashboard</span></div>
-          <div class="flow-row"><strong>Fuseki</strong><span><code>localhost:3031</code> · shared Context Layer</span></div>
-          <div class="flow-row"><strong>Loki</strong><span><code>localhost:3101</code> · stage logs queried through Grafana</span></div>
+          <div class="flow-row"><strong>Context</strong><span>Governed Context Records with provenance, purpose, uncertainty, ownership, and validation state.</span></div>
+          <div class="flow-row"><strong>Review</strong><span>Early context review and durable post-assessment decisions linked to upstream evidence.</span></div>
+          <div class="flow-row"><strong>Change</strong><span>Versioned proposal, approval, application, status history, and rollback records.</span></div>
+          <div class="flow-row"><strong>Evidence</strong><span>Identifier-linked JSON artefacts, validation report, lineage trace, and checksum manifest.</span></div>
         </div>
-        <div class="note">The endpoint route is provider-neutral. Credentials stay in a git-ignored local environment file and are imported into the local n8n credential store. No browser-based credential wiring is required.</div>
+        <div class="note">The completed expert survey included 41 valid responses. All 15 criterion items met the predefined consensus rule, informing the Gamma refinements. This is design feedback, not operational validation.</div>
       </div>
     </div>
+    <div class="note"><strong>Claim boundary:</strong> Gamma demonstrates bounded mechanics for controlled synthetic records. It does not establish legal compliance or applicability, privacy effectiveness, semantic correctness, calibrated confidence, source authenticity, reviewer expertise, organisational authorisation, operational reliability, or production readiness.</div>
   </section>
 
   <section>
@@ -476,12 +457,40 @@ cp reviewer/env.template reviewer/.env
     <ol style="line-height:1.7">
       <li>Billiris, G., &amp; Gill, A. (2026). <em>A Federated Observability Architecture Pattern for Reliable Agentic AI Software Systems Across the AI Software Development Lifecycle.</em> <em>Information and Software Technology, 199</em>, Article 108260. <a href="https://doi.org/10.1016/j.infsof.2026.108260">https://doi.org/10.1016/j.infsof.2026.108260</a></li>
       <li>Billiris, G., Gill, A., Haggag, O., Bandara, M., &amp; Grundy, J. (2026). <em>CPL: A Context Processing Layer for Semantic Observability in Multi-Agent AI Systems.</em> SSRN 7194446. <a href="https://doi.org/10.2139/ssrn.7194446">https://doi.org/10.2139/ssrn.7194446</a></li>
-      <li>Billiris, G., Gill, A., &amp; Bandara, M. (2026). <em>Systematic Literature Review of Data Privacy Risks in AI Systems.</em> <em>Science and Information Computing Conference (SAI) 2026</em>. <a href="https://link.springer.com/book/10.1007/978-3-032-24810-7">https://link.springer.com/book/10.1007/978-3-032-24810-7</a></li>
+      <li>Billiris, G., Gill, A., &amp; Bandara, M. (2026). <em>Privacy in the Age of AI: A Taxonomy of Data Risks.</em> <em>Intelligent Computing, Lecture Notes in Networks and Systems</em>. <a href="https://doi.org/10.1007/978-3-032-24810-7_41">https://doi.org/10.1007/978-3-032-24810-7_41</a></li>
       <li>Billiris, G., Gill, A., &amp; Bandara, M. (2025). <em>Privacy in the Age of AI: A Taxonomy of Data Risks.</em> arXiv. <a href="https://doi.org/10.48550/arXiv.2510.02357">https://doi.org/10.48550/arXiv.2510.02357</a></li>
       <li>Billiris, G., Gill, A., &amp; Bandara, M. (2025). <em>A Taxonomy of Data Risks in AI and Quantum Computing (QAI): A Systematic Review.</em> arXiv. <a href="https://doi.org/10.48550/arXiv.2509.20418">https://doi.org/10.48550/arXiv.2509.20418</a></li>
       <li>Billiris, G., Gill, A., Oppermann, I., &amp; Niazi, M. (2024). <em>Towards the Development of a Copyright Risk Checker Tool for Generative Artificial Intelligence Systems.</em> <em>Digital Government: Research and Practice, 5</em>(4), Article 41. <a href="https://doi.org/10.1145/3703459">https://doi.org/10.1145/3703459</a></li>
       <li>Billiris, G., &amp; Gill, A. Q. (2024). <em>An Initial Review of the Copyright Concerns of Generative Artificial Intelligence.</em> <em>ACIS 2024 Proceedings</em>, Article 17. <a href="https://aisel.aisnet.org/acis2024/17/">https://aisel.aisnet.org/acis2024/17/</a></li>
     </ol>
+  </section>
+
+  <section id="previous-versions" class="previous-versions">
+    <h2>Previous versions</h2>
+    <p style="color:var(--slate)">Earlier iterations are retained for research lineage. Their evidence and metrics should not be read as Gamma results.</p>
+    <div class="version-list">
+      <details>
+        <summary>1. Beta · instrumented multi-service prototype</summary>
+        <div class="version-body">
+          <p>Beta connected n8n, MongoDB, Fuseki, Loki, and Grafana across the executable CAPRA stages. It retained synthetic domain fixtures, per-layer reports, dashboard evidence, and a Docker reviewer route; its reported reliability and risk-distribution results remain historical Beta evidence.</p>
+          <div class="version-links">
+            <a href="https://github.com/gracebilliris/capra-prototype/releases/tag/v1.0-icse-demo">View the Beta release</a>
+            <a href="https://github.com/gracebilliris/capra-prototype/blob/main/reviewer/QUICKSTART.md">Open the historical reviewer route</a>
+            <a href="https://github.com/gracebilliris/capra-prototype/blob/main/test_artefacts/18_AllLayers_Combined_Report.md">Read the combined report</a>
+          </div>
+        </div>
+      </details>
+      <details>
+        <summary>2. Alpha · initial end-to-end layer demonstration</summary>
+        <div class="version-body">
+          <p>Alpha established the initial end-to-end CAPRA workflow across illustrative higher-education, healthcare, and retail scenarios. Its per-layer reports document the early implementation responsibilities and observations that preceded Beta instrumentation and Gamma governance refinements.</p>
+          <div class="version-links">
+            <a href="https://github.com/gracebilliris/capra-prototype/blob/main/test_artefacts/13_Layer_Report_DFL.md">Start with the Alpha layer reports</a>
+            <a href="https://github.com/gracebilliris/capra-prototype/blob/main/test_artefacts/19_DSRM_Evaluation_Report.md">Read the historical DSRM evaluation</a>
+          </div>
+        </div>
+      </details>
+    </div>
   </section>
 
 </main>
