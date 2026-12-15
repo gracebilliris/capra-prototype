@@ -114,6 +114,30 @@
     color:var(--slate); font-size:13px; margin-top:14px; text-align:center;
   }
 
+  .principles-intro{max-width:760px; color:var(--slate); margin:0 0 22px}
+  .principles-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:14px;
+    list-style:none; margin:0; padding:0; counter-reset:principle;
+  }
+  .principle{
+    position:relative; min-width:0; padding:20px 20px 20px 68px;
+    border:1px solid var(--line); border-radius:12px; background:var(--paper);
+    box-shadow:0 1px 2px var(--shadow); counter-increment:principle;
+  }
+  .principle::before{
+    content:counter(principle); position:absolute; top:20px; left:20px;
+    width:32px; height:32px; display:grid; place-items:center;
+    border-radius:50%; background:var(--navy); color:var(--paper);
+    font-weight:700; font-size:14px;
+  }
+  .principle h3{margin:0 0 6px; color:var(--ink); font-size:18px}
+  .principle p{margin:0; color:var(--slate); font-size:14px}
+  .contribution-boundary{
+    margin-top:18px; padding:16px 18px; border-left:4px solid var(--midblue);
+    border-radius:0 8px 8px 0; background:var(--soft); color:var(--slate);
+    font-size:14px;
+  }
+
   .stack{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:12px}
   .layer{
     border:1px solid var(--line); border-left:4px solid var(--navy);
@@ -234,7 +258,7 @@
 
   @media (max-width:640px){
     header.hero h1{font-size:32px}
-    .stack,.quick-grid{grid-template-columns:1fr}
+    .stack,.quick-grid,.principles-grid{grid-template-columns:1fr}
     .layer-tabs{grid-template-columns:repeat(2,1fr)}
     .layer-detail-grid{grid-template-columns:1fr}
     .card{grid-template-columns:1fr}
@@ -327,6 +351,38 @@
         </div>
       </div>
     </article>
+  </section>
+
+  <section id="principles">
+    <h2>Six CAPRA design principles</h2>
+    <p class="principles-intro">The principles guide how CAPRA turns its theoretical foundations into framework responsibilities, explicit interfaces, a reference architecture, and inspectable prototype evidence.</p>
+    <ol class="principles-grid">
+      <li class="principle">
+        <h3>Context before assessment</h3>
+        <p>Privacy-risk assessment follows explicit, reviewable context about actors, purpose, data, provenance, uncertainty, time, and domain conditions.</p>
+      </li>
+      <li class="principle">
+        <h3>Governed evidence continuity</h3>
+        <p>Stable identifiers, versioned artefacts, and provenance preserve the evidence chain across context, assessment, review, and refinement.</p>
+      </li>
+      <li class="principle">
+        <h3>Separation through explicit responsibilities and interfaces</h3>
+        <p>Each layer has a bounded responsibility and exchanges governed artefacts through defined interfaces rather than hidden coupling.</p>
+      </li>
+      <li class="principle">
+        <h3>Uncertainty preservation</h3>
+        <p>Missing, contested, or provisional context retains its uncertainty and validation state instead of being presented as certainty.</p>
+      </li>
+      <li class="principle">
+        <h3>Human-governed refinement</h3>
+        <p>Human decisions remain durable and traceable, while proposal, approval, application, and rollback remain distinct actions.</p>
+      </li>
+      <li class="principle">
+        <h3>Privacy and security by design</h3>
+        <p>Data minimisation, controlled boundaries, role separation, and auditability are carried through the assessment lifecycle.</p>
+      </li>
+    </ol>
+    <div class="contribution-boundary"><strong>Contribution boundary:</strong> CAPRA does not claim a new theory or that each principle is individually novel. Its contribution is the coherent synthesis and operationalisation of these principles for context-aware privacy-risk assessment.</div>
   </section>
 
   <section>
