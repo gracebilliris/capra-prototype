@@ -401,12 +401,12 @@
       </div>
     </article>
 
-    <!-- 2. Framework description -->
+    <!-- 2. Framework and reference architecture -->
     <article class="card">
       <div class="num">2</div>
       <div class="body">
-        <h3>Framework description</h3>
-        <p>The six layers of CAPRA, one at a time, culminating in a sped-up end-to-end animation.</p>
+        <h3>Framework and reference architecture</h3>
+        <p>An introduction to CAPRA's framework activities and six-layer reference architecture, culminating in a sped-up end-to-end animation.</p>
         <div class="video-embed">
           <iframe src="https://www.youtube.com/embed/UwZJlrxLVZk?rel=0" title="CAPRA — Framework Description" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
@@ -593,8 +593,8 @@
   </section>
 
   <section>
-    <h2>Example instantiation · university admissions</h2>
-    <p style="color:var(--slate)">The current Gamma walkthrough uses a deterministic synthetic admissions event and retains a complete identifier-linked evidence chain through early context review, assessment, refinement, post-assessment review, application, and rollback.</p>
+    <h2>Reference architecture at a glance</h2>
+    <p style="color:var(--slate)">The reference architecture allocates CAPRA's stable responsibilities, interfaces, flows, and constraints across six conceptual layers. Five executable processing and review stages operate over the shared Context Layer.</p>
     <figure class="reference-architecture">
       <img
         src="assets/capra-reference-architecture.png"
@@ -603,22 +603,9 @@
         height="622"
       />
       <figcaption>
-        CAPRA reference architecture lifecycle. The admissions prototype instantiates this lifecycle as the five executable stages below over the shared Context Layer.
+        CAPRA reference architecture lifecycle. Select a layer below to inspect its responsibility and retained Gamma evidence.
       </figcaption>
     </figure>
-    <div class="flow">
-      <div class="flow-row"><strong>Federate</strong><span>Validate the source boundary, minimise admitted telemetry, and retain a canonical event identifier.</span></div>
-      <div class="flow-row"><strong>Contextualise</strong><span>Create a governed Context Record with provenance, purpose, uncertainty, ownership, and validation state.</span></div>
-      <div class="flow-row"><strong>Assess</strong><span>Produce bounded, review-required observations from confirmed context and exact artefact versions.</span></div>
-      <div class="flow-row"><strong>Refine</strong><span>Prepare a versioned proposal while keeping proposal, approval, application, and rollback distinct.</span></div>
-      <div class="flow-row"><strong>Review</strong><span>Retain early context review and post-assessment decisions with rationale and upstream evidence links.</span></div>
-    </div>
-    <div class="note">The walkthrough is deterministic and checksum-verifiable. It demonstrates the bounded Gamma mechanics for controlled synthetic records; it is not a production deployment or an automated compliance decision.</div>
-  </section>
-
-  <section>
-    <h2>The framework at a glance</h2>
-    <p style="color:var(--slate)">Select a layer to inspect its current Gamma responsibility and retained evidence. The layers are conceptual responsibilities; five executable stages run over the shared Context Layer.</p>
     <div class="architecture-explorer">
       <div class="layer-tabs" role="tablist" aria-label="CAPRA architecture layers">
         <button class="layer-tab" id="tab-dfl" role="tab" aria-selected="true" aria-controls="panel-dfl" tabindex="0"><span class="code">DFL</span><span class="name">Data Federation</span></button>
@@ -673,6 +660,19 @@
         The animation retains the implementation labels used when the reference workflow was captured.
       </figcaption>
     </figure>
+  </section>
+
+  <section>
+    <h2>Example instantiation · university admissions</h2>
+    <p style="color:var(--slate)">The current Gamma walkthrough instantiates the reference architecture with a deterministic synthetic admissions event and retains a complete identifier-linked evidence chain through early context review, assessment, refinement, post-assessment review, application, and rollback.</p>
+    <div class="flow">
+      <div class="flow-row"><strong>Federate</strong><span>Validate the source boundary, minimise admitted telemetry, and retain a canonical event identifier.</span></div>
+      <div class="flow-row"><strong>Contextualise</strong><span>Create a governed Context Record with provenance, purpose, uncertainty, ownership, and validation state.</span></div>
+      <div class="flow-row"><strong>Assess</strong><span>Produce bounded, review-required observations from confirmed context and exact artefact versions.</span></div>
+      <div class="flow-row"><strong>Refine</strong><span>Prepare a versioned proposal while keeping proposal, approval, application, and rollback distinct.</span></div>
+      <div class="flow-row"><strong>Review</strong><span>Retain early context review and post-assessment decisions with rationale and upstream evidence links.</span></div>
+    </div>
+    <div class="note">The walkthrough is deterministic and checksum-verifiable. It demonstrates the bounded Gamma mechanics for controlled synthetic records; it is not a production deployment or an automated compliance decision.</div>
   </section>
 
   <section id="gamma">
