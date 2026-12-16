@@ -9,6 +9,8 @@
     --paper:#ffffff; --ink:#0a1628; --slate:#4a5c74; --muted:#9aa5b4;
     --line:#e1e5eb; --soft:#f1f4f8; --shadow:#d5dce4;
     --navy:#0a2540; --midblue:#3b6fa8; --sky:#7ba7d9; --accent:#1b3a5e;
+    --people:#dbe9f5; --agents:#dcefe9; --process:#ffe9b7;
+    --data:#e9e1f5; --information:#f6ddd5; --tools:#e9eef3;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
@@ -114,6 +116,29 @@
     color:var(--slate); font-size:13px; margin-top:14px; text-align:center;
   }
 
+  .section-intro{max-width:780px; color:var(--slate); margin:0 0 22px}
+  .dimension-groups{display:grid; gap:14px}
+  .dimension-group{
+    border:1px solid var(--line); border-radius:12px; padding:20px;
+    background:var(--soft);
+  }
+  .dimension-group h3{
+    margin:0 0 14px; color:var(--navy); font-size:16px;
+  }
+  .dimension-pair{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+  .dimension{
+    min-width:0; padding:16px; border:1px solid var(--line);
+    border-radius:10px; background:var(--paper);
+  }
+  .dimension.people{background:var(--people)}
+  .dimension.agents{background:var(--agents)}
+  .dimension.process{background:var(--process)}
+  .dimension.data{background:var(--data)}
+  .dimension.information{background:var(--information)}
+  .dimension.tools{background:var(--tools)}
+  .dimension dt{font-weight:750; color:var(--ink); margin-bottom:5px}
+  .dimension dd{margin:0; color:var(--slate); font-size:14px}
+
   .principles-intro{max-width:760px; color:var(--slate); margin:0 0 22px}
   .principles-grid{
     display:grid; grid-template-columns:repeat(2,1fr); gap:14px;
@@ -137,6 +162,72 @@
     border-radius:0 8px 8px 0; background:var(--soft); color:var(--slate);
     font-size:14px;
   }
+  .governance-bridge{
+    display:grid; grid-template-columns:1fr auto 1fr; gap:14px;
+    align-items:stretch; margin-top:18px;
+  }
+  .governance-side{
+    border:1px solid var(--line); border-radius:10px; padding:18px;
+    background:var(--paper);
+  }
+  .governance-side strong{display:block; color:var(--navy); margin-bottom:6px}
+  .governance-side span{color:var(--slate); font-size:14px}
+  .governance-arrows{
+    display:grid; place-items:center; color:var(--midblue);
+    font-size:24px; font-weight:700;
+  }
+
+  .framework-map{
+    display:grid; gap:12px; padding:22px; border:1px solid var(--line);
+    border-radius:12px; background:var(--soft);
+  }
+  .map-block{display:grid; gap:10px}
+  .map-label{
+    color:var(--navy); font-size:13px; font-weight:750;
+    letter-spacing:.08em; text-transform:uppercase;
+  }
+  .map-nodes{
+    display:grid; grid-template-columns:repeat(6,1fr); gap:8px;
+  }
+  .map-node{
+    min-width:0; display:grid; place-items:center; min-height:54px;
+    padding:9px; border:1px solid var(--navy); border-radius:9px;
+    color:var(--ink); text-align:center; font-size:13px; font-weight:700;
+    background:var(--paper);
+  }
+  .map-node.people{background:var(--people)}
+  .map-node.agents{background:var(--agents)}
+  .map-node.process{background:var(--process)}
+  .map-node.data{background:var(--data)}
+  .map-node.information{background:var(--information)}
+  .map-node.tools{background:var(--tools)}
+  .map-flow{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:22px;
+  }
+  .map-flow .map-node{position:relative; background:var(--paper)}
+  .map-flow .map-node:not(:last-child)::after{
+    content:"→"; position:absolute; right:-20px; color:var(--midblue);
+    font-size:18px;
+  }
+  .context-bar{
+    padding:13px 16px; border-radius:9px; background:var(--navy);
+    color:var(--paper); text-align:center; font-weight:700; font-size:14px;
+  }
+  .map-principles{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
+  }
+  .map-principles .map-node{background:var(--paper)}
+  .map-evidence{
+    display:grid; grid-template-columns:1fr auto 1fr; gap:14px;
+    align-items:center;
+  }
+  .map-evidence .map-node{min-height:64px}
+  .map-arrow{color:var(--midblue); font-size:24px; font-weight:700}
+  .map-step{
+    height:20px; display:grid; place-items:center; color:var(--midblue);
+    font-size:22px; font-weight:700;
+  }
+  .map-caption{margin:0; color:var(--slate); font-size:14px}
 
   .stack{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:12px}
   .layer{
@@ -258,12 +349,19 @@
 
   @media (max-width:640px){
     header.hero h1{font-size:32px}
-    .stack,.quick-grid,.principles-grid{grid-template-columns:1fr}
+    .stack,.quick-grid,.principles-grid,.dimension-pair{grid-template-columns:1fr}
     .layer-tabs{grid-template-columns:repeat(2,1fr)}
     .layer-detail-grid{grid-template-columns:1fr}
     .card{grid-template-columns:1fr}
     .flow-row{grid-template-columns:1fr; gap:2px}
     .hero-actions{flex-direction:column; align-items:stretch}
+    .governance-bridge{grid-template-columns:1fr}
+    .governance-arrows{transform:rotate(90deg)}
+    .map-nodes,.map-principles{grid-template-columns:repeat(2,1fr)}
+    .map-flow{grid-template-columns:1fr; gap:8px}
+    .map-flow .map-node:not(:last-child)::after{display:none}
+    .map-evidence{grid-template-columns:1fr}
+    .map-arrow{transform:rotate(90deg); text-align:center}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -276,9 +374,9 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">PhD prototype showcase</div>
+    <div class="eyebrow">Doctoral framework showcase</div>
     <h1>CAPRA</h1>
-    <p class="lede">A Context-Aware Privacy Risk Assessment framework, implemented as an executable prototype, that connects agent telemetry, contextual reasoning, bounded risk inferences, proposed refinement, and human review.</p>
+    <p class="lede">A Context-Aware Privacy Risk Assessment framework that combines a socio-technical assessment lens, six design principles, a six-layer reference architecture, and bounded prototype evidence.</p>
     <div class="hero-actions">
       <a class="button" href="#showcase">Explore CAPRA</a>
       <a class="button secondary" href="https://github.com/gracebilliris/capra-prototype">View the repository</a>
@@ -353,20 +451,66 @@
     </article>
   </section>
 
+  <section id="dimensions">
+    <h2>CAPRA assessment dimensions</h2>
+    <p class="section-intro">The six cross-cutting dimensions identify what a context-aware privacy-risk assessment must consider. They keep CAPRA socio-technical rather than tool-centred and apply across the framework's layers and activities without becoming additional layers or stages.</p>
+    <div class="dimension-groups">
+      <article class="dimension-group">
+        <h3>Who is involved?</h3>
+        <dl class="dimension-pair">
+          <div class="dimension people">
+            <dt>People</dt>
+            <dd>Data subjects, users, senior leaders, system owners, analysts, and reviewers whose purposes, authority, and accountability affect the assessment.</dd>
+          </div>
+          <div class="dimension agents">
+            <dt>Agents</dt>
+            <dd>Autonomous or semi-autonomous software actors that perceive, reason, communicate, or act within the assessed setting.</dd>
+          </div>
+        </dl>
+      </article>
+      <article class="dimension-group">
+        <h3>How does activity occur?</h3>
+        <dl class="dimension-pair">
+          <div class="dimension process">
+            <dt>Process</dt>
+            <dd>Operational workflows, governance procedures, and lifecycle activities through which data, actions, and decisions move.</dd>
+          </div>
+          <div class="dimension tools">
+            <dt>Tools</dt>
+            <dd>Models, orchestration services, repositories, interfaces, dashboards, and analytical utilities used to process or examine evidence.</dd>
+          </div>
+        </dl>
+      </article>
+      <article class="dimension-group">
+        <h3>What evidence is interpreted?</h3>
+        <dl class="dimension-pair">
+          <div class="dimension data">
+            <dt>Data</dt>
+            <dd>Personally identifiable information, telemetry, source records, and technical artefacts observed or produced by the system.</dd>
+          </div>
+          <div class="dimension information">
+            <dt>Information</dt>
+            <dd>The contextual meaning established from data, including purpose, provenance, uncertainty, candidate obligations, and possible privacy risk.</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
   <section id="principles">
     <h2>Six CAPRA design principles</h2>
-    <p class="principles-intro">The principles guide how CAPRA turns its theoretical foundations into framework responsibilities, explicit interfaces, a reference architecture, and inspectable prototype evidence.</p>
+    <p class="principles-intro">The dimensions identify what must be considered; the principles guide how those concerns are treated when CAPRA's theoretical foundations are translated into assessment responsibilities, interfaces, and controls.</p>
     <ol class="principles-grid">
       <li class="principle">
         <h3>Context before assessment</h3>
         <p>Privacy-risk assessment follows explicit, reviewable context about actors, purpose, data, provenance, uncertainty, time, and domain conditions.</p>
       </li>
       <li class="principle">
-        <h3>Governed evidence continuity</h3>
+        <h3>Evidence continuity and traceability</h3>
         <p>Stable identifiers, versioned artefacts, and provenance preserve the evidence chain across context, assessment, review, and refinement.</p>
       </li>
       <li class="principle">
-        <h3>Separation through explicit responsibilities and interfaces</h3>
+        <h3>Explicit responsibilities and interfaces</h3>
         <p>Each layer has a bounded responsibility and exchanges governed artefacts through defined interfaces rather than hidden coupling.</p>
       </li>
       <li class="principle">
@@ -382,7 +526,70 @@
         <p>Data minimisation, controlled boundaries, role separation, and auditability are carried through the assessment lifecycle.</p>
       </li>
     </ol>
+    <div class="governance-bridge">
+      <div class="governance-side">
+        <strong>Top-down governance</strong>
+        <span>Senior leaders and governance teams establish accountability, escalation, oversight, and privacy- and security-by-design expectations.</span>
+      </div>
+      <div class="governance-arrows" aria-hidden="true">↔</div>
+      <div class="governance-side">
+        <strong>Bottom-up implementation and feedback</strong>
+        <span>Architects and engineers translate those expectations into responsibilities, interfaces, lineage, review states, and controls, while implementation evidence informs governance refinement.</span>
+      </div>
+    </div>
     <div class="contribution-boundary"><strong>Contribution boundary:</strong> CAPRA does not claim a new theory or that each principle is individually novel. Its contribution is the coherent synthesis and operationalisation of these principles for context-aware privacy-risk assessment.</div>
+  </section>
+
+  <section id="relationships">
+    <h2>How CAPRA's contributions fit together</h2>
+    <p class="section-intro">CAPRA separates its assessment lens, governing principles, framework activities, reference architecture, and implementation evidence so that each contribution has a clear purpose.</p>
+    <div class="framework-map" role="group" aria-label="CAPRA contribution relationship map">
+      <div class="map-block">
+        <div class="map-label">What must be considered · assessment dimensions</div>
+        <div class="map-nodes">
+          <div class="map-node people">People</div>
+          <div class="map-node agents">Agents</div>
+          <div class="map-node process">Process</div>
+          <div class="map-node data">Data</div>
+          <div class="map-node information">Information</div>
+          <div class="map-node tools">Tools</div>
+        </div>
+      </div>
+      <div class="map-step" aria-hidden="true">↓</div>
+      <div class="map-block">
+        <div class="map-label">How privacy-risk assessment is organised · framework</div>
+        <div class="map-flow">
+          <div class="map-node">Federate</div>
+          <div class="map-node">Contextualise</div>
+          <div class="map-node">Assess</div>
+          <div class="map-node">Adapt</div>
+        </div>
+        <div class="context-bar">Shared governed Context Layer · provenance, purpose, uncertainty, versions, and review state</div>
+      </div>
+      <div class="map-step" aria-hidden="true">↓</div>
+      <div class="map-block">
+        <div class="map-label">How the assessment is governed · design principles</div>
+        <div class="map-principles">
+          <div class="map-node">Context before assessment</div>
+          <div class="map-node">Evidence continuity and traceability</div>
+          <div class="map-node">Explicit responsibilities and interfaces</div>
+          <div class="map-node">Uncertainty preservation</div>
+          <div class="map-node">Human-governed refinement</div>
+          <div class="map-node">Privacy and security by design</div>
+        </div>
+      </div>
+      <div class="map-step" aria-hidden="true">↓</div>
+      <div class="map-block">
+        <div class="map-label">How responsibility is realised and examined</div>
+        <div class="map-evidence">
+          <div class="map-node">Six-layer CAPRA reference architecture</div>
+          <div class="map-arrow" aria-hidden="true">→</div>
+          <div class="map-node">Alpha, Beta, and Gamma prototype evidence</div>
+        </div>
+      </div>
+      <p class="map-caption">The dimensions and principles cut across CAPRA; they are not additional architectural layers or executable stages.</p>
+    </div>
+    <div class="note">CAPRA is intended to structure privacy-risk decision points from requirements and design through development, testing, deployment preparation, operation, change, and retirement. Whole-lifecycle organisational effectiveness remains an intended application rather than a fully evaluated outcome.</div>
   </section>
 
   <section>
