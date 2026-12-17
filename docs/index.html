@@ -10,7 +10,7 @@
     --line:#e1e5eb; --soft:#f1f4f8; --shadow:#d5dce4;
     --navy:#0a2540; --midblue:#3b6fa8; --sky:#7ba7d9; --accent:#1b3a5e;
     --people:#dbe9f5; --agents:#dcefe9; --process:#ffe9b7;
-    --data:#e9e1f5; --information:#f6ddd5; --tools:#e9eef3;
+    --data:#e9e1f5; --cognition:#f6ddd5; --tools:#e9eef3;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
@@ -134,7 +134,7 @@
   .dimension.agents{background:var(--agents)}
   .dimension.process{background:var(--process)}
   .dimension.data{background:var(--data)}
-  .dimension.information{background:var(--information)}
+  .dimension.cognition{background:var(--cognition)}
   .dimension.tools{background:var(--tools)}
   .dimension dt{font-weight:750; color:var(--ink); margin-bottom:5px}
   .dimension dd{margin:0; color:var(--slate); font-size:14px}
@@ -199,7 +199,7 @@
   .map-node.agents{background:var(--agents)}
   .map-node.process{background:var(--process)}
   .map-node.data{background:var(--data)}
-  .map-node.information{background:var(--information)}
+  .map-node.cognition{background:var(--cognition)}
   .map-node.tools{background:var(--tools)}
   .map-flow{
     display:grid; grid-template-columns:repeat(4,1fr); gap:22px;
@@ -482,15 +482,15 @@
         </dl>
       </article>
       <article class="dimension-group">
-        <h3>What evidence is interpreted?</h3>
+        <h3>How is evidence interpreted?</h3>
         <dl class="dimension-pair">
           <div class="dimension data">
             <dt>Data</dt>
             <dd>Personally identifiable information, telemetry, source records, and technical artefacts observed or produced by the system.</dd>
           </div>
-          <div class="dimension information">
-            <dt>Information</dt>
-            <dd>The contextual meaning established from data, including purpose, provenance, uncertainty, candidate obligations, and possible privacy risk.</dd>
+          <div class="dimension cognition">
+            <dt>Cognition</dt>
+            <dd>The perception, reasoning, judgement, and metacognitive processes through which people and agents interpret data, form contextual meaning, and support privacy-risk decisions.</dd>
           </div>
         </dl>
       </article>
@@ -551,7 +551,7 @@
           <div class="map-node agents">Agents</div>
           <div class="map-node process">Process</div>
           <div class="map-node data">Data</div>
-          <div class="map-node information">Information</div>
+          <div class="map-node cognition">Cognition</div>
           <div class="map-node tools">Tools</div>
         </div>
       </div>
